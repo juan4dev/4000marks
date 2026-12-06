@@ -101,6 +101,7 @@ form.addEventListener('submit', event => {
 reset.addEventListener('click', () => {
   cancelAnimationFrame(animationId);
   animating = false; board = null;
+  grid.classList.remove('restored');
   persist(null); form.reset();
   refresh(); birth.focus();
 });
@@ -111,6 +112,11 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('focus', refresh);
 setInterval(refresh, 60_000);
 refresh();
+
+if (drawn && !reducedMotion.matches && !document.hidden) {
+  grid.classList.add('restored');
+  grid.addEventListener('animationend', () => grid.classList.remove('restored'), { once: true });
+}
 
 if ('serviceWorker' in navigator) {
   void navigator.serviceWorker.register('./sw.js').catch(() => {});
