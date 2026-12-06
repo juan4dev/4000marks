@@ -5,7 +5,7 @@ import { relative, sep } from 'node:path';
 rmSync('dist', { recursive: true, force: true });
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc'], { stdio: 'inherit' });
 for (const file of ['index.html', 'style.css', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest', 'icons']) cpSync('app/' + file, 'dist/' + file, { recursive: true });
-const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'juan4dev/four-thousand-weeks').toLowerCase().split('/');
+const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'juan4dev/4000marks').toLowerCase().split('/');
 const site = new URL(process.env.SITE_URL ?? `https://${owner}.github.io/${repo}/`);
 if (site.protocol !== 'https:' || site.search || site.hash || site.username || site.password) {
   throw new Error('SITE_URL must be an HTTPS URL without credentials, a query, or a fragment.');
