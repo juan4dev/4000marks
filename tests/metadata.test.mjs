@@ -9,7 +9,7 @@ test('the published page identifies 4000 Marks and shares its canonical URL', ()
   const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'juan4dev/4000marks').toLowerCase().split('/');
   const expected = (process.env.SITE_URL ?? `https://${owner}.github.io/${repo}/`).replace(/\/?$/, '/');
   assert.match(html, /<title>4000 Marks \| Your Life in Weeks<\/title>/);
-  assert.match(html, /<h1[^>]*>4000 Marks<\/h1>/);
+  assert.equal(html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, ''), '4000 Marks');
   assert.match(html, /<meta name="description" content="[^"]+">/);
   assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
   assert.equal(canonical, expected);
