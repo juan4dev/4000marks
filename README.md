@@ -1,10 +1,10 @@
 # 4000 Marks
 
-[![Build and deploy](https://github.com/juan4dev/four-thousand-weeks/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/juan4dev/four-thousand-weeks/actions/workflows/pages.yml?query=branch%3Amain+event%3Apush)
+[![Build and deploy](https://github.com/juan4dev/4000marks/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/juan4dev/4000marks/actions/workflows/pages.yml?query=branch%3Amain+event%3Apush)
 
 A personal board for reflecting on the time you've lived. Enter your date of birth and watch one square fill for each completed week. No countdowns, streaks, or accounts. Your board stays in your browser.
 
-**[Open the board](https://juan4dev.github.io/four-thousand-weeks/)**
+**[Open the board](https://juan4dev.github.io/4000marks/)**
 Install it from your browser menu to open it as an app. On iPhone or iPad, use Safari's Share → Add to Home Screen. After the first successful online load, the board can also open offline.
 
 An independent project by [Juan López](https://juan4.dev), inspired by *Four Thousand Weeks* by Oliver Burkeman and a wooden week-by-week board.

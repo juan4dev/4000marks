@@ -6,7 +6,7 @@ test('the published page identifies 4000 Marks and shares its canonical URL', ()
   const html = readFileSync('dist/index.html', 'utf8');
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
-  const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'juan4dev/four-thousand-weeks').toLowerCase().split('/');
+  const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? 'juan4dev/4000marks').toLowerCase().split('/');
   const expected = (process.env.SITE_URL ?? `https://${owner}.github.io/${repo}/`).replace(/\/?$/, '/');
   assert.match(html, /<title>4000 Marks \| Your Life in Weeks<\/title>/);
   assert.match(html, /<h1[^>]*>4000 Marks<\/h1>/);
