@@ -110,7 +110,6 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refresh();
 });
 window.addEventListener('focus', refresh);
-setInterval(refresh, 60_000);
 refresh();
 
 if (drawn && !reducedMotion.matches && !document.hidden) {
