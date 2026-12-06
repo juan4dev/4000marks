@@ -7,6 +7,7 @@ const birth = byId<HTMLInputElement>('birth');
 const summary = byId('board-summary');
 const countValue = byId('count-value');
 const grid = byId('grid');
+const boardSection = byId('board-section');
 const reset = byId<HTMLButtonElement>('reset');
 const notice = byId('notice');
 const format = new Intl.NumberFormat('en-US');
@@ -85,6 +86,10 @@ function animateFill(count: number) {
   };
   animationId = requestAnimationFrame(step);
 }
+function stopFill() {
+  cancelAnimationFrame(animationId);
+  animating = false;
+}
 birth.addEventListener('input', syncBirthCaption);
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -99,23 +104,23 @@ form.addEventListener('submit', event => {
   byId('board-title').focus({ preventScroll: true });
 });
 reset.addEventListener('click', () => {
-  cancelAnimationFrame(animationId);
-  animating = false; board = null;
-  grid.classList.remove('restored');
+  stopFill();
+  board = null;
   persist(null); form.reset();
   refresh(); birth.focus();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && animating) { cancelAnimationFrame(animationId); animating = false; }
+  if (document.hidden && animating) stopFill();
   if (!document.hidden) refresh();
 });
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches || !animating) return;
+  stopFill();
+  refresh();
+});
 window.addEventListener('focus', refresh);
-refresh();
-
-if (drawn && !reducedMotion.matches && !document.hidden) {
-  grid.classList.add('restored');
-  grid.addEventListener('animationend', () => grid.classList.remove('restored'), { once: true });
-}
+animateFill(board ? Math.min(weeksForBasis(board.basis), TOTAL) : 0);
+boardSection.hidden = false;
 
 if ('serviceWorker' in navigator) {
   void navigator.serviceWorker.register('./sw.js').catch(() => {});
