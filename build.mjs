@@ -23,4 +23,5 @@ for (const file of files) hash.update(readFileSync('dist/' + file));
 writeFileSync('dist/sw.js', worker
   .replace("'__BUILD_ID__'", JSON.stringify(hash.digest('hex').slice(0, 16)))
   .replace("['__APP_FILES__']", JSON.stringify(files)));
+cpSync('app/4000-marks-social-preview.png', 'dist/4000-marks-social-preview.png');
 writeFileSync('dist/.nojekyll', '');
