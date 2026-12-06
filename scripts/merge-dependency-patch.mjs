@@ -90,7 +90,7 @@ export async function maintain(api, repo, apply, report = console.log) {
 }
 
 async function run() {
-  const repo = process.env.GITHUB_REPOSITORY ?? 'juan4dev/four-thousand-weeks';
+  const repo = process.env.GITHUB_REPOSITORY ?? 'juan4dev/4000marks';
   const token = process.env.GH_TOKEN;
   const apply = process.env.APPLY === 'true';
   if (apply && !token) throw new Error('Merge requires a GitHub Actions token.');

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { isTypeScriptPatch, maintain } from '../scripts/merge-dependency-patch.mjs';
 
-const repo = 'juan4dev/four-thousand-weeks';
+const repo = 'juan4dev/4000marks';
 const head = 'patch-head';
 const base = 'current-main';
 const bot = { login: 'dependabot[bot]' };

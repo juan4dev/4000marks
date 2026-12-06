@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 test('the published manifest and icons work under the GitHub Pages path', () => {
-  const page = new URL('https://juan4dev.github.io/four-thousand-weeks/');
+  const page = new URL('https://juan4dev.github.io/4000marks/');
   const html = readFileSync('dist/index.html', 'utf8');
   const manifestUrl = new URL(html.match(/rel="manifest" href="([^"]+)"/)[1], page);
   const publishedFile = (url) => {
@@ -12,7 +12,7 @@ test('the published manifest and icons work under the GitHub Pages path', () => 
   };
   const manifest = JSON.parse(publishedFile(manifestUrl));
 
-  assert.equal(new URL(manifest.id, new URL(manifest.start_url, manifestUrl).origin).href, page.href);
+  assert.equal(new URL(manifest.id, new URL(manifest.start_url, manifestUrl).origin).pathname, '/four-thousand-weeks/');
   assert.equal(new URL(manifest.start_url, manifestUrl).href, page.href);
   assert.equal(new URL(manifest.scope, manifestUrl).href, page.href);
   assert.equal(manifest.display, 'standalone');

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 test('the offline worker preloads the complete board under its project path', async () => {
-  const scope = 'https://juan4dev.github.io/four-thousand-weeks/';
+  const scope = 'https://juan4dev.github.io/4000marks/';
   const handlers = new Map();
   const cached = new Map();
   const deleted = [];
