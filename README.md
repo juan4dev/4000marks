@@ -11,7 +11,7 @@ An independent project by [Juan López](https://juan4.dev), inspired by *Four Th
 
 ## Run locally
 
-Requires Node.js 24 and Python 3 for the local server.
+Requires Node.js 24 and Python 3 for the local server. If you use nvm, run `nvm use` to select the Node version from `.nvmrc`.
 
 ```sh
 npm ci
