@@ -25,3 +25,4 @@ writeFileSync('dist/sw.js', worker
   .replace("['__APP_FILES__']", JSON.stringify(files)));
 cpSync('app/4000-marks-social-preview.png', 'dist/4000-marks-social-preview.png');
 writeFileSync('dist/.nojekyll', '');
+cpSync('app/google392c4116ff5a3b18.html', 'dist/google392c4116ff5a3b18.html');
