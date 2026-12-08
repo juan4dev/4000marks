@@ -25,7 +25,7 @@ Open [localhost:8000](http://localhost:8000). Use `npm run build` to build witho
 
 GitHub Actions tests pull requests and publishes `main` to GitHub Pages. Protect the default branch by requiring pull requests and the `verify` check, with squash merges and no required reviewer for a solo repository.
 
-Dependabot proposes updates. The [Pages workflow](.github/workflows/pages.yml) only merges TypeScript patches automatically, after `verify` passes on that commit. Review minor and major updates and changes to GitHub Actions manually.
+Dependabot opens pull requests for npm and GitHub Actions updates. Review the change, then squash-merge when `verify` passes. The [Pages workflow](.github/workflows/pages.yml) deploys the result automatically; dependency updates are not merged automatically.
 
 ## License
 
